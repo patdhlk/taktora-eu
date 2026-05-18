@@ -60,7 +60,7 @@ html {
 body { margin: 0; }
 
 h1, h2, h3 {
-  font-family: 'Inter Display', 'Inter', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   color: var(--fg-primary);
   letter-spacing: -0.02em;
   line-height: 1.15;

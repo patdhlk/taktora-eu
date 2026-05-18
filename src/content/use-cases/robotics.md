@@ -2,8 +2,8 @@
 title: Robotics control loops
 summary: Closed-loop control with deterministic IPC between perception, planning, and actuation processes — without paying the cost of ROS-style transport overhead.
 externalLink:
-  label: iceoryx2 on Eclipse
-  url: https://projects.eclipse.org/projects/technology.iceoryx
+  label: iceoryx2
+  url: https://iceoryx.io/
 order: 1
 ---
 

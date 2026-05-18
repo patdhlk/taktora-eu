@@ -1,0 +1,82 @@
+---
+interface Props {
+  cratesPublished: number;
+  version: string;
+}
+const { cratesPublished, version } = Astro.props;
+---
+<section class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="inner">
+    <p class="eyebrow">v{version} · {cratesPublished} crates published</p>
+    <h1>Real-time IPC and execution, in Rust.</h1>
+    <p class="sub">A zero-copy executor and connector framework built on iceoryx2. EtherCAT, Zenoh, and CAN out of the box.</p>
+    <div class="ctas">
+      <a class="primary" href="#partner">Talk to us</a>
+      <a class="secondary" href="https://patdhlk.com/taktora/" rel="noopener">Read the docs ↗</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: var(--space-24) var(--space-6);
+    overflow: hidden;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(255,122,24,0.18), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(255,122,24,0.10), transparent 60%),
+      var(--bg-base);
+    z-index: 0;
+  }
+  .inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+  h1 {
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+    max-width: 18ch;
+  }
+  .sub {
+    font-size: var(--text-lg);
+    color: var(--fg-secondary);
+    max-width: 56ch;
+    margin-bottom: var(--space-8);
+  }
+  .ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+  .primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: var(--space-3) var(--space-6);
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .primary:hover { background: var(--accent-hover); color: var(--accent-fg); }
+  .secondary {
+    color: var(--fg-primary);
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .secondary:hover { border-color: var(--fg-muted); color: var(--fg-primary); }
+  @media (max-width: 720px) {
+    h1 { font-size: 2.25rem; }
+    .hero { padding: var(--space-16) var(--space-4); }
+  }
+</style>

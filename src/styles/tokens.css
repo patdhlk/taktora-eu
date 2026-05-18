@@ -1,0 +1,105 @@
+/* taktora.eu design tokens — see spec §"Visual system" */
+
+:root {
+  /* Color */
+  --bg-base:        #0d1117;
+  --bg-elevated:    #161b22;
+  --bg-overlay:     #1c2128;
+
+  --fg-primary:     #f0f6fc;
+  --fg-secondary:   #c9d1d9;
+  --fg-muted:       #8b949e;
+
+  --accent:         #ff7a18;
+  --accent-hover:   #ff9447;
+  --accent-fg:      #0d1117;
+
+  --border:         #30363d;
+  --success:        #3fb950;
+
+  /* Type scale (1.25 ratio) */
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.25rem;
+  --text-2xl:   2rem;
+  --text-4xl:   3.5rem;
+
+  /* Spacing (4px grid) */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --content-max: 72rem;          /* 1152px */
+  --section-pad-y-desktop: 6rem; /* 96px */
+  --section-pad-y-mobile:  4rem; /* 64px */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 200ms;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg-base);
+  color: var(--fg-secondary);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; }
+
+h1, h2, h3 {
+  font-family: 'Inter Display', 'Inter', system-ui, sans-serif;
+  color: var(--fg-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a:hover { color: var(--accent-hover); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

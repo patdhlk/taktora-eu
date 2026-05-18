@@ -1,17 +1,100 @@
 ---
+import { getCollection, render } from 'astro:content';
+import { fetchMaturity } from '../lib/crates-io';
 
+import Base                  from '../layouts/Base.astro';
+import Nav                   from '../components/Nav.astro';
+import Hero                  from '../components/Hero.astro';
+import WhatItIs              from '../components/WhatItIs.astro';
+import Pillar                from '../components/Pillar.astro';
+import ArchitectureDiagram   from '../components/ArchitectureDiagram.astro';
+import MaturityBlock         from '../components/MaturityBlock.astro';
+import UseCase               from '../components/UseCase.astro';
+import PartnerCTA            from '../components/PartnerCTA.astro';
+import About                 from '../components/About.astro';
+import Footer                from '../components/Footer.astro';
+
+const maturity = await fetchMaturity();
+
+const pillars = (await getCollection('pillars')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const useCases = (await getCollection('use-cases')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+// Astro 6 Content Layer: render() is imported from 'astro:content' and called
+// as `await render(entry)`. Pre-render every entry up front so the JSX map
+// callback stays synchronous.
+const renderedPillars = await Promise.all(
+  pillars.map(async (p) => ({ entry: p, Content: (await render(p)).Content })),
+);
+const renderedUseCases = await Promise.all(
+  useCases.map(async (u) => ({ entry: u, Content: (await render(u)).Content })),
+);
 ---
+<Base
+  title="taktora — real-time IPC and execution framework, in Rust"
+  description="A zero-copy executor and connector framework for real-time systems, built on iceoryx2. EtherCAT, Zenoh, and CAN out of the box."
+>
+  <Nav  slot="nav" />
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <Hero cratesPublished={maturity.totalCrates} version={maturity.rootVersion} />
+  <WhatItIs />
+
+  <section id="pillars">
+    <div class="inner">
+      <h2>Three pillars</h2>
+      <div class="grid">
+        {renderedPillars.map(({ entry, Content }) => (
+          <Pillar
+            title={entry.data.title}
+            claim={entry.data.claim}
+            docsUrl={entry.data.docsUrl}
+          >
+            <Content />
+          </Pillar>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ArchitectureDiagram />
+  <MaturityBlock />
+
+  <section id="use-cases">
+    <div class="inner">
+      <h2>Where it fits</h2>
+      <div class="grid">
+        {renderedUseCases.map(({ entry, Content }) => (
+          <UseCase
+            title={entry.data.title}
+            summary={entry.data.summary}
+            externalLink={entry.data.externalLink}
+          >
+            <Content />
+          </UseCase>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <PartnerCTA />
+  <About />
+
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  section { padding: var(--section-pad-y-desktop) var(--space-6); }
+  section .inner { max-width: var(--content-max); margin: 0 auto; }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-8); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-6);
+  }
+  @media (max-width: 720px) {
+    section { padding: var(--section-pad-y-mobile) var(--space-4); }
+  }
+</style>

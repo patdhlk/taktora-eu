@@ -1,0 +1,106 @@
+---
+// Static for v1; the scroll-triggered animate-draw is layered in Task 17.
+---
+<section id="architecture">
+  <div class="inner">
+    <h2>How it fits together</h2>
+    <p class="sub">Three layers: the executor owns timing, connectors own protocols, iceoryx2 owns transport.</p>
+
+    <figure>
+      <svg viewBox="0 0 800 420" role="img" aria-labelledby="arch-title arch-desc" class="arch">
+        <title id="arch-title">taktora architecture overview</title>
+        <desc id="arch-desc">
+          Three horizontal layers. Top: Executor (item scheduling, channels, services, signal/slot). Middle: Connector Host with three protocol connectors — EtherCAT, Zenoh, CAN. Bottom: iceoryx2 zero-copy transport. Arrows flow downward through every connector to the transport.
+        </desc>
+
+        <!-- layer backgrounds -->
+        <rect x="40"  y="40"  width="720" height="80"  rx="6" class="layer" />
+        <rect x="40"  y="160" width="720" height="100" rx="6" class="layer" />
+        <rect x="40"  y="300" width="720" height="80"  rx="6" class="layer" />
+
+        <!-- layer labels -->
+        <text x="60"  y="68"  class="layer-label">Executor</text>
+        <text x="60"  y="86"  class="layer-sub">Items · chains · graphs · signal/slot · observer</text>
+
+        <text x="60"  y="188" class="layer-label">Connector framework</text>
+        <text x="60"  y="206" class="layer-sub">Typed channels · codec · health · reconnect</text>
+
+        <text x="60"  y="328" class="layer-label">Transport</text>
+        <text x="60"  y="346" class="layer-sub">iceoryx2 zero-copy shared memory</text>
+
+        <!-- connector boxes -->
+        <g class="conn">
+          <rect x="120" y="200" width="180" height="40" rx="4" />
+          <text x="210" y="225" text-anchor="middle">EtherCAT</text>
+        </g>
+        <g class="conn">
+          <rect x="310" y="200" width="180" height="40" rx="4" />
+          <text x="400" y="225" text-anchor="middle">Zenoh</text>
+        </g>
+        <g class="conn">
+          <rect x="500" y="200" width="180" height="40" rx="4" />
+          <text x="590" y="225" text-anchor="middle">CAN / SocketCAN</text>
+        </g>
+
+        <!-- arrows from connectors to transport -->
+        <g class="arrows" stroke="currentColor" fill="none" stroke-width="2">
+          <line x1="210" y1="240" x2="210" y2="300" />
+          <line x1="400" y1="240" x2="400" y2="300" />
+          <line x1="590" y1="240" x2="590" y2="300" />
+        </g>
+      </svg>
+      <figcaption>
+        Executor schedules; connectors translate; iceoryx2 carries.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  section { padding: var(--section-pad-y-desktop) var(--space-6); }
+  .inner { max-width: var(--content-max); margin: 0 auto; }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
+  .sub { color: var(--fg-muted); margin-bottom: var(--space-8); }
+  figure { margin: 0; }
+  .arch {
+    width: 100%;
+    height: auto;
+    color: var(--accent);
+  }
+  .layer {
+    fill: var(--bg-elevated);
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .layer-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--fg-primary);
+  }
+  .layer-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    fill: var(--fg-muted);
+  }
+  .conn rect {
+    fill: var(--bg-overlay);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .conn text {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--fg-primary);
+  }
+  figcaption {
+    margin-top: var(--space-4);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+  @media (max-width: 720px) {
+    section { padding: var(--section-pad-y-mobile) var(--space-4); }
+  }
+</style>

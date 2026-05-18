@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  claim: string;
+  docsUrl: string;
+}
+const { title, claim, docsUrl } = Astro.props;
+---
+<article class="pillar">
+  <h3>{title}</h3>
+  <p class="claim">{claim}</p>
+  <div class="body"><slot /></div>
+  <a href={docsUrl} rel="noopener" class="deep-dive">→ Deep dive</a>
+</article>
+
+<style>
+  .pillar {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--space-6);
+    background: var(--bg-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+  }
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+  .claim {
+    color: var(--fg-primary);
+    font-weight: 500;
+  }
+  .body {
+    color: var(--fg-secondary);
+    font-size: var(--text-base);
+    flex: 1;
+  }
+  .body :global(a) { color: var(--accent); }
+  .deep-dive {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-top: var(--space-2);
+  }
+</style>

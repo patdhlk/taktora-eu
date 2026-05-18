@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  externalLink?: { label: string; url: string };
+}
+const { title, summary, externalLink } = Astro.props;
+---
+<article class="use-case">
+  <h3>{title}</h3>
+  <p class="summary">{summary}</p>
+  <div class="body"><slot /></div>
+  {externalLink && (
+    <a href={externalLink.url} rel="noopener">{externalLink.label} ↗</a>
+  )}
+</article>
+
+<style>
+  .use-case {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  h3 { font-size: var(--text-lg); font-weight: 700; }
+  .summary { color: var(--fg-primary); }
+  .body { color: var(--fg-secondary); flex: 1; }
+  a { font-size: var(--text-sm); font-weight: 600; margin-top: var(--space-2); }
+</style>

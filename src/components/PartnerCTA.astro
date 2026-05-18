@@ -1,0 +1,47 @@
+---
+// TODO(user): replace placeholder copy and email before launch.
+const contactEmail = 'CONTACT_EMAIL_PLACEHOLDER@taktora.eu';
+---
+<section id="partner">
+  <div class="inner">
+    <p class="eyebrow">Partner / Funding</p>
+    <h2>Looking for customers, collaborators, and research partners.</h2>
+    <p class="sub">
+      TODO(user): Replace this paragraph with 2-3 sentences on what taktora is asking for: industry partners, EU consortium membership, customer pilots, sponsored research, etc. Keep it concrete enough that the right person knows the message is for them.
+    </p>
+    <a class="cta" href={`mailto:${contactEmail}?subject=Partnering on taktora`}>
+      {contactEmail}
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--section-pad-y-desktop) var(--space-6);
+    background: linear-gradient(180deg, transparent, rgba(255,122,24,0.04));
+  }
+  .inner { max-width: var(--content-max); margin: 0 auto; }
+  .eyebrow {
+    color: var(--accent);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+  }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-4); max-width: 30ch; }
+  .sub { color: var(--fg-secondary); margin-bottom: var(--space-8); max-width: 65ch; }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-fg);
+    padding: var(--space-3) var(--space-6);
+    border-radius: 4px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cta:hover { background: var(--accent-hover); color: var(--accent-fg); }
+  @media (max-width: 720px) {
+    section { padding: var(--section-pad-y-mobile) var(--space-4); }
+  }
+</style>

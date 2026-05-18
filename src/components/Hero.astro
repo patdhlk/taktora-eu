@@ -6,7 +6,7 @@ interface Props {
 const { cratesPublished, version } = Astro.props;
 ---
 <section class="hero">
-  <div class="bg" aria-hidden="true"></div>
+  <canvas class="bg" aria-hidden="true"></canvas>
   <div class="inner">
     <p class="eyebrow">v{version} · {cratesPublished} crates published</p>
     <h1>Real-time IPC and execution, in Rust.</h1>
@@ -27,11 +27,13 @@ const { cratesPublished, version } = Astro.props;
   .bg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
     background:
       radial-gradient(ellipse at 70% 30%, rgba(255,122,24,0.18), transparent 55%),
       radial-gradient(ellipse at 20% 80%, rgba(255,122,24,0.10), transparent 60%),
       var(--bg-base);
-    z-index: 0;
   }
   .inner {
     position: relative;
@@ -80,3 +82,10 @@ const { cratesPublished, version } = Astro.props;
     .hero { padding: var(--space-16) var(--space-4); }
   }
 </style>
+
+<script>
+  // Lazy-load the WebGL hero shader after first paint to keep LCP fast.
+  requestIdleCallback(() => {
+    import('../lib/webgl-hero').then(({ mountHero }) => mountHero('.hero .bg'));
+  }, { timeout: 1500 });
+</script>

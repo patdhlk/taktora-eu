@@ -1,0 +1,38 @@
+---
+const year = new Date().getFullYear();
+// TODO(user): set the contact email before launch.
+const contactEmail = 'CONTACT_EMAIL_PLACEHOLDER@taktora.eu';
+---
+<footer>
+  <div class="inner">
+    <div class="row">
+      <span>© {year} taktora</span>
+      <span>·</span>
+      <a href="https://github.com/patdhlk/taktora">GitHub</a>
+      <span>·</span>
+      <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+    </div>
+    <div class="license">
+      Dual-licensed under MIT and Apache-2.0.
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-12) var(--space-6);
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+  .inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+  .row a { color: var(--fg-secondary); }
+  .row a:hover { color: var(--fg-primary); }
+</style>

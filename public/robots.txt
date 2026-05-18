@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taktora.eu/sitemap-index.xml

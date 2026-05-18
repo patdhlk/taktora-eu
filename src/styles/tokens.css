@@ -17,7 +17,7 @@
   --border:         #30363d;
   --success:        #3fb950;
 
-  /* Type scale (1.25 ratio) */
+  /* Type scale (named steps; pragmatic, not a strict ratio) */
   --text-xs:    0.75rem;
   --text-sm:    0.875rem;
   --text-base:  1rem;

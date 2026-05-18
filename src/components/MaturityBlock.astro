@@ -1,0 +1,63 @@
+---
+import { fetchMaturity } from '../lib/crates-io';
+const maturity = await fetchMaturity();
+---
+<section id="maturity">
+  <div class="inner">
+    <h2>Where we are today</h2>
+    <p class="sub">Honest about the maturity bar. Built in the open.</p>
+    <div class="badges">
+      <div class="badge"><span class="label">Version</span><span class="value">v{maturity.rootVersion}</span></div>
+      <div class="badge"><span class="label">Crates published</span><span class="value">{maturity.totalCrates}</span></div>
+      <div class="badge"><span class="label">License</span><span class="value">MIT / Apache-2.0</span></div>
+      <div class="badge"><span class="label">ABI</span><span class="value">Not stable</span></div>
+    </div>
+    <p class="caveat">v{maturity.rootVersion} means the API can move under your feet between minor releases. We're transparent about it; we're not yet a production-ready dependency.</p>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: var(--section-pad-y-desktop) var(--space-6);
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .inner { max-width: var(--content-max); margin: 0 auto; }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-2); }
+  .sub { color: var(--fg-muted); margin-bottom: var(--space-8); }
+  .badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+  .badge {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: var(--space-4);
+    background: var(--bg-overlay);
+  }
+  .label {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
+  }
+  .value {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--text-lg);
+    color: var(--fg-primary);
+  }
+  .caveat {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    max-width: 70ch;
+  }
+  @media (max-width: 720px) {
+    section { padding: var(--section-pad-y-mobile) var(--space-4); }
+  }
+</style>

@@ -5,7 +5,7 @@
       A layered Rust framework for building real-time systems on top of <a href="https://iceoryx.io/" rel="noopener">iceoryx2</a>. Two pieces: an <strong>executor</strong> that runs items triggered by IPC, intervals, and request/response activity, and a <strong>connector framework</strong> that exposes typed channels with the same plugin surface for every fieldbus.
     </p>
     <p>
-      EtherCAT and Zenoh ship as reference connectors. CAN follows the same shape. Add your protocol against one trait.
+      EtherCAT, Zenoh, and CAN ship as reference connectors — three protocols, one seam. Add your own against the same trait.
     </p>
   </div>
 </section>

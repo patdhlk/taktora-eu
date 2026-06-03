@@ -1,6 +1,6 @@
 ---
 title: Connector framework
-claim: One plugin surface, every fieldbus. EtherCAT and Zenoh ship as reference implementations.
+claim: One plugin surface, every fieldbus. EtherCAT, Zenoh, and CAN ship as reference implementations.
 docsUrl: https://docs.rs/taktora-connector-host
 order: 3
 ---

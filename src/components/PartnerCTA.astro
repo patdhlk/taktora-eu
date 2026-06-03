@@ -1,4 +1,8 @@
 ---
+interface Props {
+  cratesPublished: number;
+}
+const { cratesPublished } = Astro.props;
 const contactEmail = 'info@dahlke-engineering.com';
 ---
 <section id="partner">
@@ -6,7 +10,7 @@ const contactEmail = 'info@dahlke-engineering.com';
     <p class="eyebrow">Partner / Funding</p>
     <h2>Looking for customers, collaborators, and research partners.</h2>
     <p class="sub">
-      taktora is research-stage open source — technically real (ten crates published, MIT / Apache-2.0), commercially open. We're looking for industrial pilots in real-time robotics or fieldbus integration, EU consortium partners for Horizon-scale projects, and engineers who want to co-shape the architecture. Reach out if you can use what's here today, want to fund what comes next, or want to collaborate on the open-source roadmap.
+      taktora is research-stage open source — technically real ({cratesPublished} crates published, MIT / Apache-2.0), commercially open. We're looking for industrial pilots in real-time robotics or fieldbus integration, EU consortium partners for Horizon-scale projects, and engineers who want to co-shape the architecture. Reach out if you can use what's here today, want to fund what comes next, or want to collaborate on the open-source roadmap.
     </p>
     <a class="cta" href={`mailto:${contactEmail}?subject=Partnering on taktora`}>
       {contactEmail}

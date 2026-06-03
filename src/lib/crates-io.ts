@@ -1,15 +1,10 @@
-const TAKTORA_CRATES = [
-  'taktora-bounded-alloc',
-  'taktora-connector-can',
-  'taktora-connector-codec',
-  'taktora-connector-core',
-  'taktora-connector-ethercat',
-  'taktora-connector-host',
-  'taktora-connector-transport-iox',
-  'taktora-connector-zenoh',
-  'taktora-executor',
-  'taktora-executor-tracing',
-];
+// crates.io owner id for patdhlk — the publisher of every taktora-* crate.
+// Listing by owner (rather than a hardcoded crate list) keeps the published
+// count self-maintaining: new crates appear here the moment they're released,
+// so this never drifts out of sync with the workspace again.
+const CRATES_IO_USER_ID = 416255;
+const ROOT_CRATE = 'taktora-executor';
+const USER_AGENT = 'taktora-eu-build/1.0';
 
 export interface CrateMetadata {
   name: string;
@@ -22,30 +17,39 @@ export interface MaturitySummary {
   crates: CrateMetadata[];
 }
 
+interface CratesIoListItem {
+  name: string;
+  max_version: string;
+}
+
 /**
- * Fetch published version for every taktora-* crate.
- * Runs once at build time. Throws on network failure so a misbuild is loud.
+ * Fetch every published taktora-* crate owned by patdhlk.
+ * Runs once at build time. Throws on network failure or unexpected shape so a
+ * misbuild is loud rather than silently shipping a stale or empty count.
  */
 export async function fetchMaturity(): Promise<MaturitySummary> {
-  const results = await Promise.all(
-    TAKTORA_CRATES.map(async (name) => {
-      const res = await fetch(`https://crates.io/api/v1/crates/${name}`, {
-        headers: { 'User-Agent': 'taktora-eu-build/1.0' },
-      });
-      if (!res.ok) {
-        throw new Error(`crates.io fetch failed for ${name}: HTTP ${res.status}`);
-      }
-      const json = (await res.json()) as { crate: { max_version: string } };
-      return { name, version: json.crate.max_version };
-    }),
-  );
+  const url = `https://crates.io/api/v1/crates?user_id=${CRATES_IO_USER_ID}&per_page=100`;
+  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+  if (!res.ok) {
+    throw new Error(`crates.io owner listing failed: HTTP ${res.status}`);
+  }
 
-  const root = results.find((c) => c.name === 'taktora-executor');
-  if (!root) throw new Error('taktora-executor not found in fetch results');
+  const json = (await res.json()) as { crates: CratesIoListItem[] };
+  const crates: CrateMetadata[] = (json.crates ?? [])
+    .filter((c) => c.name.startsWith('taktora-'))
+    .map((c) => ({ name: c.name, version: c.max_version }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  if (crates.length === 0) {
+    throw new Error('crates.io returned no taktora-* crates — refusing to ship an empty count');
+  }
+
+  const root = crates.find((c) => c.name === ROOT_CRATE);
+  if (!root) throw new Error(`${ROOT_CRATE} not found in owner listing`);
 
   return {
-    totalCrates: results.length,
+    totalCrates: crates.length,
     rootVersion: root.version,
-    crates: results,
+    crates,
   };
 }

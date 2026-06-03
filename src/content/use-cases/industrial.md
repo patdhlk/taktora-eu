@@ -7,4 +7,4 @@ externalLink:
 order: 2
 ---
 
-Drive a SubDevice's process data through a strongly-typed connector. CAN frames flow through the same `ChannelWriter` / `ChannelReader` API. Codegen for device descriptions (EDS for CANopen, ESI for EtherCAT) is being layered in.
+Drive a SubDevice's process data through a strongly-typed connector. CAN frames flow through the same `ChannelWriter` / `ChannelReader` API. EtherCAT device descriptions (ESI XML) compile to typed Rust drivers at build time — no runtime parsing. And a `no_std` motion core generates cyclic setpoints for CiA 402 servo drives in CSP mode.

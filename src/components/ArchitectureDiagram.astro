@@ -7,16 +7,16 @@
     <p class="sub">Three layers: the executor owns timing, connectors own protocols, iceoryx2 owns transport.</p>
 
     <figure>
-      <svg viewBox="0 0 800 460" role="img" aria-labelledby="arch-title arch-desc" class="arch">
+      <svg viewBox="0 0 800 520" role="img" aria-labelledby="arch-title arch-desc" class="arch">
         <title id="arch-title">taktora architecture overview</title>
         <desc id="arch-desc">
-          Three horizontal layers. Top: Executor (item scheduling, channels, services, signal/slot). Middle: Connector Host with three protocol connectors — EtherCAT, Zenoh, CAN. Bottom: iceoryx2 zero-copy transport. Arrows flow downward through every connector to the transport.
+          Three horizontal layers. Top: Executor (item scheduling, channels, services, signal/slot). Middle: Connector Host with six protocol connectors — EtherCAT, Zenoh, CAN, J1939, MQTT, and UI. Bottom: iceoryx2 zero-copy transport. Arrows flow downward through every connector to the transport.
         </desc>
 
         <!-- layer backgrounds -->
         <rect x="40"  y="40"  width="720" height="80"  rx="6" class="layer" />
-        <rect x="40"  y="160" width="720" height="150" rx="6" class="layer" />
-        <rect x="40"  y="350" width="720" height="80"  rx="6" class="layer" />
+        <rect x="40"  y="160" width="720" height="210" rx="6" class="layer" />
+        <rect x="40"  y="410" width="720" height="80"  rx="6" class="layer" />
 
         <!-- layer labels -->
         <text x="60"  y="68"  class="layer-label">Executor</text>
@@ -25,28 +25,40 @@
         <text x="60"  y="188" class="layer-label">Connector framework</text>
         <text x="60"  y="206" class="layer-sub">Typed channels · codec · health · reconnect</text>
 
-        <text x="60"  y="378" class="layer-label">Transport</text>
-        <text x="60"  y="396" class="layer-sub">iceoryx2 zero-copy shared memory</text>
+        <text x="60"  y="438" class="layer-label">Transport</text>
+        <text x="60"  y="456" class="layer-sub">iceoryx2 zero-copy shared memory</text>
 
-        <!-- connector boxes (placed below the label/sub-text in the framework layer) -->
+        <!-- connector boxes (two rows below the label/sub-text in the framework layer) -->
         <g class="conn">
-          <rect x="120" y="235" width="180" height="50" rx="4" />
-          <text x="210" y="265" text-anchor="middle">EtherCAT</text>
+          <rect x="120" y="225" width="180" height="50" rx="4" />
+          <text x="210" y="255" text-anchor="middle">EtherCAT</text>
         </g>
         <g class="conn">
-          <rect x="310" y="235" width="180" height="50" rx="4" />
-          <text x="400" y="265" text-anchor="middle">Zenoh</text>
+          <rect x="310" y="225" width="180" height="50" rx="4" />
+          <text x="400" y="255" text-anchor="middle">Zenoh</text>
         </g>
         <g class="conn">
-          <rect x="500" y="235" width="180" height="50" rx="4" />
-          <text x="590" y="265" text-anchor="middle">CAN / SocketCAN</text>
+          <rect x="500" y="225" width="180" height="50" rx="4" />
+          <text x="590" y="255" text-anchor="middle">CAN / SocketCAN</text>
+        </g>
+        <g class="conn">
+          <rect x="120" y="290" width="180" height="50" rx="4" />
+          <text x="210" y="320" text-anchor="middle">J1939</text>
+        </g>
+        <g class="conn">
+          <rect x="310" y="290" width="180" height="50" rx="4" />
+          <text x="400" y="320" text-anchor="middle">MQTT</text>
+        </g>
+        <g class="conn">
+          <rect x="500" y="290" width="180" height="50" rx="4" />
+          <text x="590" y="320" text-anchor="middle">UI (MVVM)</text>
         </g>
 
         <!-- arrows from connectors to transport -->
         <g class="arrows" stroke="currentColor" fill="none" stroke-width="2">
-          <line x1="210" y1="285" x2="210" y2="350" />
-          <line x1="400" y1="285" x2="400" y2="350" />
-          <line x1="590" y1="285" x2="590" y2="350" />
+          <line x1="210" y1="340" x2="210" y2="410" />
+          <line x1="400" y1="340" x2="400" y2="410" />
+          <line x1="590" y1="340" x2="590" y2="410" />
         </g>
       </svg>
       <figcaption>

@@ -5,7 +5,10 @@
       A layered Rust framework for building real-time systems on top of <a href="https://iceoryx.io/" rel="noopener">iceoryx2</a>. Two pieces: an <strong>executor</strong> that runs items triggered by IPC, intervals, and request/response activity, and a <strong>connector framework</strong> that exposes typed channels with the same plugin surface for every fieldbus.
     </p>
     <p>
-      EtherCAT, Zenoh, and CAN ship as reference connectors — three protocols, one seam. Add your own against the same trait.
+      EtherCAT, Zenoh, CAN, J1939, MQTT, and a server-side MVVM UI connector ship as reference connectors — six connectors, one seam. Add your own against the same trait.
+    </p>
+    <p>
+      Around that core: build-time codegen that turns EtherCAT device descriptions and CAN DBC databases into typed Rust, a <code>no_std</code> motion core for CiA&nbsp;402 drives, and an SOVD-aligned diagnostics gateway that serves the running system's health and faults over REST.
     </p>
   </div>
 </section>
